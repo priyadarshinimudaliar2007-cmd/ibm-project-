@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness AI - Your Personal AI Fitness Coach</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Info Modal -->
+  <div id="info-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box glass-card">
+      <button class="modal-close" id="modal-close" aria-label="Close">&#10005;</button>
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-subtitle" id="modal-subtitle"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <button class="btn btn-primary modal-ask-btn" id="modal-ask-btn">Ask AI Coach about this</button>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <p class="loader-text">Fitness AI</p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Navigation -->
+  <header id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">&#9889;</span>
+        <span class="logo-text">Fitness<span class="accent">AI</span></span>
+      </div>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#workouts">Workouts</a>
+        <a href="#goals">Goals</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#progress">Progress</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#chat">AI Coach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-bar-wrap">
+          <input type="text" id="search-input" placeholder="Search topics..." autocomplete="off" />
+          <button class="search-btn" onclick="handleSearch()">&#128269;</button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle theme">&#9790;</button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+
+      <!-- Left: Content -->
+      <div class="hero-content animate-fade-up">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Powered by IBM watsonx Orchestrate
+        </div>
+        <h1>
+          Transform Your
+          <span class="line-gold">Fitness Journey</span>
+          <span class="line-dim">with Artificial Intelligence</span>
+        </h1>
+        <p class="hero-sub">Get personalized workout plans, expert nutrition guidance, real-time progress tracking, and AI-driven fitness recommendations - all in one place.</p>
+        <div class="hero-cta">
+          <a href="#chat" class="btn btn-primary">Start AI Chat</a>
+          <a href="#features" class="btn btn-outline">Explore Features</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num" data-target="50000">0</span><span class="stat-suffix">+</span>
+            <small>Active Users</small>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="200">0</span><span class="stat-suffix">+</span>
+            <small>Workout Plans</small>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-target="98">0</span><span class="stat-suffix">%</span>
+            <small>Satisfaction</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual -->
+      <div class="hero-image animate-fade-left">
+        <div class="hero-img-wrap">
+          <svg viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00d4ff"/>
+                <stop offset="100%" style="stop-color:#5eefff"/>
+              </linearGradient>
+              <linearGradient id="bgCircle" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#001a2e;stop-opacity:0.7"/>
+                <stop offset="100%" style="stop-color:#0d1827;stop-opacity:0.8"/>
+              </linearGradient>
+              <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.18"/>
+                <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="210" r="185" fill="url(#glowCyan)"/>
+            <circle cx="200" cy="210" r="175" fill="url(#bgCircle)" opacity="0.6"/>
+            <circle cx="200" cy="210" r="170" fill="none" stroke="rgba(0,212,255,0.12)" stroke-width="1"/>
+            <circle cx="200" cy="210" r="145" fill="none" stroke="rgba(0,212,255,0.06)" stroke-width="1"/>
+            <ellipse cx="200" cy="92" rx="33" ry="36" fill="url(#bodyGrad)" opacity="0.95"/>
+            <path d="M172 126 Q200 116 228 126 L238 208 Q200 218 162 208 Z" fill="url(#bodyGrad)" opacity="0.9"/>
+            <path d="M172 138 Q142 163 127 198" stroke="url(#bodyGrad)" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <path d="M228 138 Q262 168 277 194" stroke="url(#bodyGrad)" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <rect x="98" y="191" width="52" height="13" rx="6" fill="#00d4ff"/>
+            <rect x="91" y="185" width="13" height="25" rx="5" fill="#5eefff"/>
+            <rect x="152" y="185" width="13" height="25" rx="5" fill="#5eefff"/>
+            <rect x="256" y="187" width="52" height="13" rx="6" fill="#00b85e"/>
+            <rect x="249" y="181" width="13" height="25" rx="5" fill="#00d4ff"/>
+            <rect x="310" y="181" width="13" height="25" rx="5" fill="#00d4ff"/>
+            <path d="M180 206 Q170 264 160 308" stroke="url(#bodyGrad)" stroke-width="19" fill="none" stroke-linecap="round"/>
+            <path d="M220 206 Q234 264 244 308" stroke="url(#bodyGrad)" stroke-width="19" fill="none" stroke-linecap="round"/>
+            <ellipse cx="155" cy="316" rx="24" ry="11" fill="#00d4ff"/>
+            <ellipse cx="249" cy="316" rx="24" ry="11" fill="#00b85e"/>
+            <circle cx="78" cy="148" r="5" fill="#00d4ff" opacity="0.8" class="pulse-dot"/>
+            <circle cx="322" cy="118" r="7" fill="#5eefff" opacity="0.7" class="pulse-dot"/>
+            <circle cx="58" cy="278" r="4" fill="#00d4ff" opacity="0.6" class="pulse-dot"/>
+            <circle cx="342" cy="298" r="6" fill="#00b85e" opacity="0.7" class="pulse-dot"/>
+            <circle cx="148" cy="58"  r="3" fill="#5eefff" opacity="0.5" class="pulse-dot"/>
+            <circle cx="262" cy="48"  r="4" fill="#00d4ff" opacity="0.5" class="pulse-dot"/>
+            <polyline points="48,372 88,372 103,347 118,397 138,357 158,377 200,372 352,372" stroke="#00d4ff" stroke-width="2.5" fill="none" opacity="0.7"/>
+            <line x1="30" y1="30" x2="60" y2="30" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="30" y1="30" x2="30" y2="60" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="370" y1="30" x2="340" y2="30" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="370" y1="30" x2="370" y2="60" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="30" y1="390" x2="60" y2="390" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="30" y1="390" x2="30" y2="360" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="370" y1="390" x2="340" y2="390" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+            <line x1="370" y1="390" x2="370" y2="360" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">About</span>
+        <h2>What is <span class="gradient-text">Fitness AI</span>?</h2>
+        <p>Fitness AI is your intelligent personal coach powered by IBM watsonx Orchestrate - delivering tailored workout plans, smart nutrition advice, and real-time progress insights 24/7.</p>
+      </div>
+      <div class="about-grid animate-fade-up">
+        <div class="glass-card about-card">
+          <div class="card-icon">&#129302;</div>
+          <h3>AI-Powered Coaching</h3>
+          <p>Leverages IBM watsonx Orchestrate to understand your body, goals, and schedule to provide deeply personalized guidance.</p>
+        </div>
+        <div class="glass-card about-card">
+          <div class="card-icon">&#128202;</div>
+          <h3>Smart Analytics</h3>
+          <p>Track your fitness journey with intelligent analytics that adapt your plan based on real progress data.</p>
+        </div>
+        <div class="glass-card about-card">
+          <div class="card-icon">&#129367;</div>
+          <h3>Holistic Wellness</h3>
+          <p>Combines workouts, nutrition, mindfulness, and recovery into one unified wellness ecosystem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="section-pad alt-bg">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Features</span>
+        <h2>Everything You Need to <span class="gradient-text">Succeed</span></h2>
+      </div>
+      <div class="features-grid animate-fade-up">
+        <div class="glass-card feature-card"><span class="feat-icon">&#127947;</span><h4>Custom Workout Plans</h4><p>AI-generated routines matching your fitness level and goals.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#129382;</span><h4>Nutrition Guidance</h4><p>Balanced meal plans and macro tracking tailored to you.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#128200;</span><h4>Progress Tracking</h4><p>Visual dashboards showing your improvements over time.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#9201;</span><h4>Real-Time Coaching</h4><p>Instant AI responses to all your fitness questions.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#128293;</span><h4>Daily Challenges</h4><p>Fresh daily workout challenges to keep you motivated.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#128164;</span><h4>Recovery Plans</h4><p>Optimized rest and recovery strategies for peak performance.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#129496;</span><h4>Mindfulness</h4><p>Guided meditation and breathing exercises for mental wellness.</p></div>
+        <div class="glass-card feature-card"><span class="feat-icon">&#127919;</span><h4>Goal Setting</h4><p>Smart goal-setting with milestone tracking and reminders.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKOUT CATEGORIES -->
+  <section id="workouts" class="section-pad">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Workouts</span>
+        <h2>Explore <span class="gradient-text">Workout Categories</span></h2>
+      </div>
+      <div class="workout-grid animate-fade-up">
+        <div class="glass-card workout-card" data-category="Strength Training">
+          <div class="workout-icon">&#127947;</div><h3>Strength Training</h3>
+          <p>Build muscle and increase power with progressive overload techniques.</p>
+          <span class="workout-tag">Beginner - Advanced</span>
+        </div>
+        <div class="glass-card workout-card" data-category="Cardio">
+          <div class="workout-icon">&#127939;</div><h3>Cardio</h3>
+          <p>Boost endurance and burn calories with heart-pumping cardio sessions.</p>
+          <span class="workout-tag">All Levels</span>
+        </div>
+        <div class="glass-card workout-card" data-category="HIIT">
+          <div class="workout-icon">&#9889;</div><h3>HIIT</h3>
+          <p>High-Intensity Interval Training for maximum fat burn in less time.</p>
+          <span class="workout-tag">Intermediate</span>
+        </div>
+        <div class="glass-card workout-card" data-category="Yoga">
+          <div class="workout-icon">&#129496;</div><h3>Yoga</h3>
+          <p>Improve flexibility, balance, and mental clarity through yoga practice.</p>
+          <span class="workout-tag">All Levels</span>
+        </div>
+        <div class="glass-card workout-card" data-category="Stretching">
+          <div class="workout-icon">&#129336;</div><h3>Stretching</h3>
+          <p>Increase mobility and prevent injuries with targeted stretching routines.</p>
+          <span class="workout-tag">All Levels</span>
+        </div>
+        <div class="glass-card workout-card" data-category="Home Workout">
+          <div class="workout-icon">&#127968;</div><h3>Home Workout</h3>
+          <p>Effective full-body workouts requiring zero equipment, done at home.</p>
+          <span class="workout-tag">All Levels</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITNESS GOALS -->
+  <section id="goals" class="section-pad alt-bg">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Goals</span>
+        <h2>Your <span class="gradient-text">Fitness Goals</span></h2>
+        <p>Tell your AI coach your goal and receive a custom plan instantly.</p>
+      </div>
+      <div class="goals-grid animate-fade-up">
+        <div class="glass-card goal-card" data-goal="Weight Loss">
+          <div class="goal-icon">&#9878;</div><h3>Weight Loss</h3>
+          <p>Science-backed fat loss strategies with calorie management and cardio.</p>
+          <div class="goal-progress"><div class="goal-bar" style="--bar-width:82%"></div><span>82% success rate</span></div>
+        </div>
+        <div class="glass-card goal-card" data-goal="Muscle Gain">
+          <div class="goal-icon">&#128170;</div><h3>Muscle Gain</h3>
+          <p>Progressive resistance training and protein-rich meal planning.</p>
+          <div class="goal-progress"><div class="goal-bar" style="--bar-width:78%"></div><span>78% success rate</span></div>
+        </div>
+        <div class="glass-card goal-card" data-goal="Endurance">
+          <div class="goal-icon">&#127941;</div><h3>Endurance</h3>
+          <p>Build stamina for running, cycling, or competitive sports.</p>
+          <div class="goal-progress"><div class="goal-bar" style="--bar-width:90%"></div><span>90% success rate</span></div>
+        </div>
+        <div class="glass-card goal-card" data-goal="Flexibility">
+          <div class="goal-icon">&#129336;</div><h3>Flexibility</h3>
+          <p>Yoga and stretching routines to enhance range of motion.</p>
+          <div class="goal-progress"><div class="goal-bar" style="--bar-width:95%"></div><span>95% success rate</span></div>
+        </div>
+        <div class="glass-card goal-card" data-goal="Healthy Lifestyle">
+          <div class="goal-icon">&#127807;</div><h3>Healthy Lifestyle</h3>
+          <p>Balanced approach to fitness, nutrition, sleep, and mindfulness.</p>
+          <div class="goal-progress"><div class="goal-bar" style="--bar-width:88%"></div><span>88% success rate</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION -->
+  <section id="nutrition" class="section-pad">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Nutrition</span>
+        <h2>Smart <span class="gradient-text">Nutrition Tips</span></h2>
+      </div>
+      <div class="nutrition-grid animate-fade-up">
+        <div class="glass-card nutrition-card"><span class="nut-emoji">&#129367;</span><h4>Balanced Macros</h4><p>Hit the right ratio of proteins, carbs, and fats for your specific goal.</p></div>
+        <div class="glass-card nutrition-card"><span class="nut-emoji">&#128167;</span><h4>Stay Hydrated</h4><p>Drink at least 8-10 glasses of water daily to fuel performance and recovery.</p></div>
+        <div class="glass-card nutrition-card"><span class="nut-emoji">&#127831;</span><h4>Pre-Workout Fuel</h4><p>Eat complex carbs and lean protein 1-2 hours before training sessions.</p></div>
+        <div class="glass-card nutrition-card"><span class="nut-emoji">&#129370;</span><h4>Post-Workout Recovery</h4><p>Replenish with protein and carbs within 30 minutes after your workout.</p></div>
+        <div class="glass-card nutrition-card"><span class="nut-emoji">&#129382;</span><h4>Eat More Greens</h4><p>Load up on vegetables for micronutrients, fiber, and antioxidants.</p></div>
+        <div class="glass-card nutrition-card"><span class="nut-emoji">&#128683;</span><h4>Limit Processed Foods</h4><p>Cut back on sugary drinks, fried foods, and ultra-processed snacks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS DASHBOARD -->
+  <section id="progress" class="section-pad alt-bg">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Dashboard</span>
+        <h2>Your <span class="gradient-text">Progress Dashboard</span></h2>
+      </div>
+      <div class="dashboard-grid animate-fade-up">
+        <div class="glass-card dash-stat"><div class="dash-icon">&#128293;</div><div class="dash-val counter" data-target="2450">0</div><div class="dash-label">Calories Burned</div></div>
+        <div class="glass-card dash-stat"><div class="dash-icon">&#127939;</div><div class="dash-val counter" data-target="18">0</div><div class="dash-label">Workouts Done</div></div>
+        <div class="glass-card dash-stat"><div class="dash-icon">&#9201;</div><div class="dash-val counter" data-target="1260">0</div><div class="dash-label">Minutes Active</div></div>
+        <div class="glass-card dash-stat"><div class="dash-icon">&#128167;</div><div class="dash-val counter" data-target="56">0</div><div class="dash-label">Hydration (glasses)</div></div>
+      </div>
+      <div class="chart-wrap glass-card animate-fade-up">
+        <h3>Weekly Activity</h3>
+        <div class="bar-chart">
+          <div class="bar-wrap"><div class="bar" style="--h:60%"></div><span>Mon</span></div>
+          <div class="bar-wrap"><div class="bar" style="--h:80%"></div><span>Tue</span></div>
+          <div class="bar-wrap"><div class="bar" style="--h:45%"></div><span>Wed</span></div>
+          <div class="bar-wrap"><div class="bar" style="--h:90%"></div><span>Thu</span></div>
+          <div class="bar-wrap"><div class="bar" style="--h:70%"></div><span>Fri</span></div>
+          <div class="bar-wrap"><div class="bar" style="--h:55%"></div><span>Sat</span></div>
+          <div class="bar-wrap"><div class="bar" style="--h:85%"></div><span>Sun</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY CHALLENGE -->
+  <section id="challenge" class="section-pad">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Daily Challenge</span>
+        <h2>Today's <span class="gradient-text">Fitness Challenge</span></h2>
+      </div>
+      <div class="challenge-card glass-card animate-fade-up">
+        <div class="challenge-badge">Day <span id="challenge-day">1</span></div>
+        <h3 id="challenge-title">30-Second Plank Hold</h3>
+        <p id="challenge-desc">Hold a plank position for 30 seconds, 3 sets. Focus on form - keep your core tight and back flat.</p>
+        <div class="challenge-meta">
+          <span>5 min</span><span>Core</span><span>Beginner</span>
+        </div>
+        <button class="btn btn-primary" onclick="nextChallenge()">Next Challenge &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI CHAT -->
+  <section id="chat" class="section-pad alt-bg">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">AI Coach</span>
+        <h2>Chat with <span class="gradient-text">Fitness AI</span></h2>
+        <p>Ask anything - workout plans, meal ideas, form tips, or motivation. Your IBM watsonx Orchestrate AI Coach is ready.</p>
+      </div>
+
+      <!-- Quick Prompt Buttons -->
+      <div class="prompt-buttons animate-fade-up">
+        <button class="prompt-btn" onclick="sendPrompt('Create a beginner workout plan')">Create a beginner workout plan</button>
+        <button class="prompt-btn" onclick="sendPrompt('Build a muscle gain routine')">Build a muscle gain routine</button>
+        <button class="prompt-btn" onclick="sendPrompt('Suggest today\'s healthy meals')">Suggest today's healthy meals</button>
+        <button class="prompt-btn" onclick="sendPrompt('Give me a home workout')">Give me a home workout</button>
+        <button class="prompt-btn" onclick="sendPrompt('Track my fitness progress')">Track my fitness progress</button>
+        <button class="prompt-btn" onclick="sendPrompt('Improve my stamina')">Improve my stamina</button>
+      </div>
+
+      <!-- IBM watsonx Orchestrate Embedded Chat Widget -->
+      <div class="chat-widget-wrap animate-fade-up">
+        <div class="chat-widget-header">
+          <span class="chat-status-dot"></span>
+          <span>IBM watsonx Orchestrate - Fitness AI Agent</span>
+          <div class="chat-widget-header-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div id="root" class="watson-chat-root"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section-pad">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Testimonials</span>
+        <h2>What Our <span class="gradient-text">Users Say</span></h2>
+      </div>
+      <div class="testimonial-grid animate-fade-up">
+        <div class="glass-card testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Fitness AI completely transformed my routine. I lost 12 kg in 3 months with personalized plans!"</p>
+          <div class="testimonial-author"><div class="avatar">S</div><div><strong>Sarah M.</strong><small>Weight Loss Journey</small></div></div>
+        </div>
+        <div class="glass-card testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The AI coach understands exactly what I need. My muscle gains have never been this consistent."</p>
+          <div class="testimonial-author"><div class="avatar">J</div><div><strong>James R.</strong><small>Muscle Building</small></div></div>
+        </div>
+        <div class="glass-card testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Finally a fitness app that answers my questions instantly and adjusts my plan based on how I feel."</p>
+          <div class="testimonial-author"><div class="avatar">P</div><div><strong>Priya K.</strong><small>General Fitness</small></div></div>
+        </div>
+        <div class="glass-card testimonial-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"The nutrition tips alone are worth it. I've never eaten this well and still hit my fitness goals."</p>
+          <div class="testimonial-author"><div class="avatar">M</div><div><strong>Marcus T.</strong><small>Endurance Athlete</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-pad alt-bg">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <span class="section-tag">Contact</span>
+        <h2>Get in <span class="gradient-text">Touch</span></h2>
+        <p>Have questions or feedback? We'd love to hear from you.</p>
+      </div>
+      <div class="contact-grid animate-fade-up">
+        <div class="contact-info">
+          <div class="glass-card contact-item"><span>&#128231;</span><div><strong>Email</strong><p>hello@fitnessai.com</p></div></div>
+          <div class="glass-card contact-item"><span>&#128172;</span><div><strong>Live Chat</strong><p>Available 24/7 via AI Coach</p></div></div>
+          <div class="glass-card contact-item"><span>&#128205;</span><div><strong>Platform</strong><p>IBM watsonx Orchestrate</p></div></div>
+        </div>
+        <form class="glass-card contact-form" onsubmit="handleContactForm(event)">
+          <h3>Send a Message</h3>
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <select>
+            <option value="">Select Topic</option>
+            <option>Workout Plans</option>
+            <option>Nutrition Advice</option>
+            <option>Technical Support</option>
+            <option>General Inquiry</option>
+          </select>
+          <textarea placeholder="Your Message" rows="4" required></textarea>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo"><span class="logo-icon">&#9889;</span><span class="logo-text">Fitness<span class="accent">AI</span></span></div>
+          <p>Your personal AI fitness coach powered by IBM watsonx Orchestrate. Transform your health with intelligent guidance.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter">X</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#workouts">Workouts</a>
+          <a href="#goals">Goals</a>
+          <a href="#chat">AI Coach</a>
+        </div>
+        <div class="footer-links">
+          <h4>Workouts</h4>
+          <a href="#workouts">Strength Training</a>
+          <a href="#workouts">Cardio</a>
+          <a href="#workouts">HIIT</a>
+          <a href="#workouts">Yoga</a>
+          <a href="#workouts">Home Workout</a>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="#contact">Contact</a>
+          <a href="#chat">AI Chat</a>
+          <a href="#nutrition">Nutrition Tips</a>
+          <a href="#progress">Progress</a>
+          <a href="#challenge">Daily Challenge</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Fitness AI. Powered by <strong>IBM watsonx Orchestrate</strong>. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <!-- IBM watsonx Orchestrate Embedded Chat Widget -->
+  <script>
+    window.wxOConfiguration = {
+      orchestrationID: "76284cc6bf4f4fa8bb8053d6142de948_2cfeca52-90f3-4190-b5c0-3ef8b83d82b1",
+      hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+      rootElementID: "root",
+      deploymentPlatform: "ibmcloud",
+      crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/76284cc6bf4f4fa8bb8053d6142de948:2cfeca52-90f3-4190-b5c0-3ef8b83d82b1::",
+      chatOptions: {
+        agentId: "83bd3e82-4642-4e8a-acee-b311387f7156",
+        agentEnvironmentId: "66f6d1a6-55b8-4ac5-9618-5f52108f7095",
+      }
+    };
+    setTimeout(function () {
+      const script = document.createElement('script');
+      script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+      script.addEventListener('load', function () {
+        wxoLoader.init();
+      });
+      document.head.appendChild(script);
+    }, 0);
+  </script>
+</body>
+</html>
